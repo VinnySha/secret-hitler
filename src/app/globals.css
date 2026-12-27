@@ -724,3 +724,23 @@ button.policy {
     transition: none;
   }
 }
+
+/* Small round link to the source code, bottom-right of the lobby. */
+.repo-link {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  border: 1px solid currentColor;
+  background: var(--bg);
+  opacity: 0.75;
+}
+.repo-link:hover,
+.repo-link:focus-visible {
+  opacity: 1;
+}
