@@ -35,7 +35,7 @@ export interface Deps {
 
 const CODE_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ"; // no I, L or O
 const CODE_LENGTH = 5;
-// PLAN.md says 3, but 6 players voting in the same instant can need up to 6 attempts
+// The original plan was 3, but 6 players voting in the same instant can need up to 6 attempts
 // (each round of collisions lets exactly one save through), so allow more and back off.
 const MAX_RETRIES = 12;
 const MAX_NAME = 20;

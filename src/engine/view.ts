@@ -7,7 +7,7 @@ function knownRolesFor(s: GameState, playerId: string): Record<string, Role> {
   if (s.phase === "game_over") return { ...s.roles };
   const mine = s.roles[playerId];
   const known: Record<string, Role> = {};
-  // House rule: Hitler never learns who the Fascists are, at any player count (PLAN.md says 5 or 6 would).
+  // House rule: Hitler never learns who the Fascists are, at any player count (the standard rules let Hitler know at 5 or 6).
   if (mine !== "fascist") return known;
   for (const id of s.seats) {
     if (id === playerId) continue;

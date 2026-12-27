@@ -133,7 +133,7 @@ function reshuffleIfNeeded(s: GameState, rng: Rng) {
   s.log.push({ type: "reshuffled" });
 }
 
-/** The order of checks after a policy is enacted (see PLAN.md). */
+/** The order of checks after a policy is enacted. */
 function enactPolicy(s: GameState, policy: Policy, forced: boolean, rng: Rng) {
   if (policy === "liberal") s.liberalEnacted++;
   else s.fascistEnacted++;
