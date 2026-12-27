@@ -10,6 +10,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Lets the page use the whole screen on notched phones; the CSS pads for the safe areas.
+  viewportFit: "cover",
+  themeColor: "#11131b",
 };
 
 export default function RootLayout({

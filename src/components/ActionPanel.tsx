@@ -242,9 +242,10 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
   }
 
   return (
-    <>
+    // Keyed by phase so each new prompt eases in.
+    <div key={game.phase} className="action-body">
       {body}
       {error && <p className="error" role="alert">{error}</p>}
-    </>
+    </div>
   );
 }

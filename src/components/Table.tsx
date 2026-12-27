@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Send } from "@/client/useRoom";
 import type { PlayerView, PublicEvent } from "@/engine/types";
 import { theme } from "@/theme";
@@ -63,10 +63,14 @@ function Seats({ game }: { game: PlayerView }) {
   };
   return (
     <ul className="seats" aria-label="Seats in turn order">
-      {game.seats.map((id) => {
+      {game.seats.map((id, index) => {
         const dead = !game.alive[id];
         return (
-          <li key={id} className={`seat ${dead ? "dead" : ""} ${id === game.you ? "me" : ""}`}>
+          <li
+            key={id}
+            className={`seat ${dead ? "dead" : ""} ${id === game.you ? "me" : ""}`}
+            style={{ "--i": index } as React.CSSProperties}
+          >
             <span className="seat-name">{game.names[id]}</span>
             <span className="seat-tags">
               {id === game.presidentId && <span className="badge president">{theme.president}</span>}
@@ -140,8 +144,23 @@ export function Table({ code, game, send }: { code: string; game: PlayerView; se
   const dead = !game.alive[game.you];
   const recent = game.log.slice(-12).reverse();
   const [showLog, setShowLog] = useState(true);
+  const latest = game.log.at(-1);
+
+  // On a phone the board and seats fill the first screen, so bring the prompt into view when it is your move.
+  const actionRef = useRef<HTMLElement>(null);
+  const yourMove = game.actions.length > 0;
+  useEffect(() => {
+    if (yourMove) actionRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [yourMove, game.phase]);
+
   return (
     <main className="page table">
+      {/* Announces each new event for a few seconds. The key restarts the animation; the log keeps the record. */}
+      {latest && (
+        <p key={game.log.length} className={`toast ${latest.type === "policy_enacted" ? latest.policy : ""}`} role="status">
+          {describe(latest, name)}
+        </p>
+      )}
       <header className="table-head">
         <span className="title-tiny">{theme.title}</span>
         <RulesButton game={game} />
@@ -153,7 +172,7 @@ export function Table({ code, game, send }: { code: string; game: PlayerView; se
       <Tracks game={game} />
       <Seats game={game} />
 
-      <section className="panel action" aria-live="polite">
+      <section ref={actionRef} className="panel action" aria-live="polite">
         {dead && <p className="muted">You were executed. You can watch, but not vote or speak for the table.</p>}
         <ActionPanel game={game} send={send} />
       </section>
