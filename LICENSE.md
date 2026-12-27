@@ -18,7 +18,6 @@ The full legal text is at
 <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>.
 
 What changed from the original: this is a web version with its own name,
-wording and visuals, and two house rules: Hitler never learns who the Fascists
-are at any player count, and 5 and 6 player games use the 7-8 player power board
+wording and visuals, and one house rule: 5 and 6 player games use the 7-8 player power board
 (investigate on the 2nd Fascist policy, special election on the 3rd) in place of
 the policy peek.

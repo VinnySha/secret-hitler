@@ -15,8 +15,9 @@ function RulesText({ game }: { game: PlayerView }) {
       <p>
         Everyone is secretly a {theme.party.liberal} or a {theme.party.fascist}. One {theme.party.fascist} is{" "}
         {theme.roleInSentence.hitler}. {theme.team.liberal} know only their own role. {theme.team.fascist} know each
-        other and who {theme.roleInSentence.hitler} is. {theme.roleInSentence.hitler} does not know who the{" "}
-        {theme.team.fascist} are.
+        other and who {theme.roleInSentence.hitler} is. {players <= 6
+          ? `With ${players} players, ${theme.roleInSentence.hitler} also knows who the other ${theme.party.fascist} is.`
+          : `With ${players} players, ${theme.roleInSentence.hitler} does not know who the ${theme.team.fascist} are.`}
       </p>
 
       <h3>How to win</h3>
