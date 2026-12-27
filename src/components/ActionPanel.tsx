@@ -53,7 +53,8 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
   const alive = game.alive[game.you];
   const targets = game.actions.flatMap((a) => ("playerId" in a ? [a.playerId] : []));
 
-  const playerList = (verb: string, toAction: (id: string) => Action, confirm?: string) => (
+  // Every player choice is two steps: tap a name, then confirm. Nothing is sent until the confirm.
+  const playerList = (hint: string, toAction: (id: string) => Action, confirm: string, danger = false) => (
     <>
       <div className="choices">
         {targets.map((id) => (
@@ -61,18 +62,21 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
             key={id}
             className={`btn choice ${picked === id ? "selected" : ""}`}
             disabled={busy}
-            onClick={() => (confirm ? pick(id) : act(toAction(id)))}
+            aria-pressed={picked === id}
+            onClick={() => pick(id)}
           >
             {name(id)}
           </button>
         ))}
       </div>
-      {confirm && typeof picked === "string" && (
-        <button className="btn danger" disabled={busy} onClick={() => act(toAction(picked))}>
-          {confirm} {name(picked)}
-        </button>
-      )}
-      <p className="muted">{verb}</p>
+      <button
+        className={`btn ${danger ? "danger" : "primary"}`}
+        disabled={busy || typeof picked !== "string"}
+        onClick={() => act(toAction(picked as string))}
+      >
+        {typeof picked === "string" ? `${confirm} ${name(picked)}` : "Choose a player"}
+      </button>
+      <p className="muted">{hint}</p>
     </>
   );
 
@@ -126,7 +130,7 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
       body = isPresident ? (
         <>
           <h2>You are {theme.president}. Nominate a {theme.chancellor}.</h2>
-          {playerList("Tap a player to nominate them.", (id) => ({ type: "nominate", playerId: id }))}
+          {playerList("Tap a player, then confirm.", (id) => ({ type: "nominate", playerId: id }), "Nominate")}
         </>
       ) : (
         <p>Waiting for {president} to nominate a {theme.chancellor}.</p>
@@ -252,7 +256,7 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
         body = (
           <>
             <h2>Investigate a player</h2>
-            {playerList("You will see which party they belong to.", (id) => ({ type: "investigate", playerId: id }))}
+            {playerList("You will see which party they belong to.", (id) => ({ type: "investigate", playerId: id }), "Investigate")}
           </>
         );
       }
@@ -263,10 +267,11 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
       body = isPresident ? (
         <>
           <h2>Choose the next {theme.president}</h2>
-          {playerList("After their round, the presidency returns to the seat after yours.", (id) => ({
-            type: "chooseNextPresident",
-            playerId: id,
-          }))}
+          {playerList(
+            "After their round, the presidency returns to the seat after yours.",
+            (id) => ({ type: "chooseNextPresident", playerId: id }),
+            "Make President:",
+          )}
         </>
       ) : (
         <p>{president} is choosing the next {theme.president}.</p>
@@ -277,7 +282,7 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
       body = isPresident ? (
         <>
           <h2>Choose a player to execute</h2>
-          {playerList("This cannot be undone.", (id) => ({ type: "execute", playerId: id }), "Execute")}
+          {playerList("This cannot be undone.", (id) => ({ type: "execute", playerId: id }), "Execute", true)}
         </>
       ) : (
         <p>{president} is choosing a player to execute.</p>

@@ -827,6 +827,19 @@ select:focus-visible {
   .seat:hover {
     border-color: var(--muted);
   }
+  .vote .btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+.vote .btn {
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+/* The role overlay is a direct child of the page, so without this it inherits the page's staggered
+   entrance delay: it showed at once, vanished when the delayed fade began, then faded back in. */
+.page > .role-overlay {
+  animation-delay: 0s;
 }
 .btn.choice {
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
