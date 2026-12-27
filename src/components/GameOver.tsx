@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Send } from "@/client/useRoom";
 import type { PlayerView } from "@/engine/types";
 import { teamOfRole, theme } from "@/theme";
+import { Emblem } from "./Emblem";
 
 export function GameOver({ game, send }: { game: PlayerView; send: Send }) {
   const [error, setError] = useState<string | null>(null);
@@ -12,6 +13,9 @@ export function GameOver({ game, send }: { game: PlayerView; send: Send }) {
   return (
     <main className="page">
       <header className={`hero result ${result.winner}`}>
+        <span className="result-emblem">
+          <Emblem team={result.winner} size={72} />
+        </span>
         <p className="muted">{youWon ? "Your team won" : "Your team lost"}</p>
         <h1>{theme.team[result.winner]} win</h1>
         <p>{theme.winReason[result.reason]}</p>

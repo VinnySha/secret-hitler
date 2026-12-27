@@ -1,5 +1,6 @@
 import type { PlayerView, Policy } from "@/engine/types";
 import { theme } from "@/theme";
+import { Emblem } from "./Emblem";
 
 export function PolicyCard({
   policy,
@@ -13,14 +14,16 @@ export function PolicyCard({
   const label = `${theme.policy[policy]} policy`;
   if (!onClick) {
     return (
-      <span className={`policy ${policy}`} aria-label={label}>
-        {theme.policy[policy]}
+      <span className={`policy ${policy}`} role="img" aria-label={label}>
+        <Emblem team={policy} size={30} />
+        <span className="policy-name">{theme.policy[policy]}</span>
       </span>
     );
   }
   return (
     <button className={`policy ${policy} ${selected ? "selected" : ""}`} onClick={onClick} aria-pressed={selected}>
-      {theme.policy[policy]}
+      <Emblem team={policy} size={30} />
+      <span className="policy-name">{theme.policy[policy]}</span>
     </button>
   );
 }
@@ -33,11 +36,15 @@ export function Tracks({ game }: { game: PlayerView }) {
         <ol>
           {Array.from({ length: 5 }, (_, i) => (
             <li key={i} className={i < game.liberalEnacted ? "filled" : ""}>
-              {i === 4 && (
-                <>
-                  <span className="slot-icon">★</span>
-                  <span className="slot-text">Win</span>
-                </>
+              {i < game.liberalEnacted ? (
+                <Emblem team="liberal" size={22} />
+              ) : (
+                i === 4 && (
+                  <>
+                    <span className="slot-icon">★</span>
+                    <span className="slot-text">Win</span>
+                  </>
+                )
               )}
             </li>
           ))}
@@ -51,8 +58,14 @@ export function Tracks({ game }: { game: PlayerView }) {
         <ol>
           {game.powers.map((power, i) => (
             <li key={i} className={i < game.fascistEnacted ? "filled" : ""}>
-              {power && <span className="slot-icon">{theme.powerIcon[power]}</span>}
-              {i === 5 && <span className="slot-icon">★</span>}
+              {i < game.fascistEnacted ? (
+                <Emblem team="fascist" size={22} />
+              ) : (
+                <>
+                  {power && <span className="slot-icon">{theme.powerIcon[power]}</span>}
+                  {i === 5 && <span className="slot-icon">★</span>}
+                </>
+              )}
               <span className="slot-text">
                 {i === 5 ? "Win" : power ? theme.power[power] : ""}
                 {i === 4 ? " + veto" : ""}

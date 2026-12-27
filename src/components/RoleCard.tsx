@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Send } from "@/client/useRoom";
 import type { PlayerView } from "@/engine/types";
 import { teamOfRole, theme } from "@/theme";
+import { Emblem, Monogram } from "./Emblem";
 
 /** What a player may know about themself and their team. Shared by the reveal and the hold-to-peek button. */
 export function RoleFacts({ game }: { game: PlayerView }) {
@@ -11,6 +12,9 @@ export function RoleFacts({ game }: { game: PlayerView }) {
   const mates = Object.entries(game.knownRoles).filter(([id]) => id !== game.you);
   return (
     <div className={`role-facts ${team}`}>
+      <span className="role-emblem">
+        <Emblem team={team} size={56} />
+      </span>
       <p className="role-name">{theme.role[game.yourRole]}</p>
       <p>Your team: {theme.team[team]}</p>
       {mates.length > 0 ? (
@@ -50,7 +54,10 @@ export function RoleReveal({ game, send }: { game: PlayerView; send: Send }) {
       >
         <span className="flip-inner">
           <span className="flip-face flip-back">
-            <span className="seal">{theme.title}</span>
+            <span className="seal">
+              <Monogram size={96} />
+              {theme.title}
+            </span>
             <span className="muted">Tap to reveal</span>
           </span>
           <span className="flip-face flip-front">{flipped && <RoleFacts game={game} />}</span>
