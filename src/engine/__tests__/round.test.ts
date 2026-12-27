@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { eligibleChancellors } from "../apply";
 import type { GameState, Policy } from "../types";
-import { act, passPolicy, seatAfter, stackDeck, started, voteAll, voteFail } from "./helpers";
+import { act, passPolicy, seatAfter, stackDeck, started, voteAll, voteFail, withBoard } from "./helpers";
 
 describe("start of game", () => {
   it("picks a first President once everyone is ready, and the host continues", () => {
@@ -179,7 +179,7 @@ describe("election tracker", () => {
 
   it("a forced policy skips the power", () => {
     // third Fascist policy at 6 players would normally grant a peek
-    let s = withBoard(started(6), 0, 2, 15);
+    let s = withBoard(started(6), 0, 2);
     s = stackDeck(s, ["fascist"]);
     s = failOnce(failOnce(failOnce(s)));
     expect(s.fascistEnacted).toBe(3);
@@ -194,21 +194,6 @@ describe("election tracker", () => {
     expect(s.electionTracker).toBe(0);
   });
 });
-
-/** Sets the board and splits the remaining cards between a draw pile of `drawSize` and the discards. */
-function withBoard(s: GameState, liberal: number, fascist: number, drawSize: number): GameState {
-  const cards: Policy[] = [
-    ...Array<Policy>(6 - liberal).fill("liberal"),
-    ...Array<Policy>(11 - fascist).fill("fascist"),
-  ];
-  return {
-    ...s,
-    liberalEnacted: liberal,
-    fascistEnacted: fascist,
-    drawPile: cards.slice(0, drawSize),
-    discardPile: cards.slice(drawSize),
-  };
-}
 
 describe("legislative session", () => {
   it("President draws 3 and discards 1, Chancellor discards 1 and enacts 1", () => {

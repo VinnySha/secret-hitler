@@ -1,7 +1,7 @@
 import { expect } from "vitest";
-import { applyAction, livingPlayers } from "../apply";
+import { applyAction, eligibleChancellors, livingPlayers } from "../apply";
 import { createGame } from "../setup";
-import { seededRng, type Rng } from "../rng";
+import { seededRng, shuffle, type Rng } from "../rng";
 import type { Action, GameState, Policy } from "../types";
 
 export function makePlayers(n: number) {
@@ -71,4 +71,53 @@ export function passPolicy(s: GameState, chancellorId: string, policy: Policy): 
 
 export function seatAfter(s: GameState, id: string, steps = 1): string {
   return s.seats[(s.seats.indexOf(id) + steps) % s.seats.length];
+}
+
+/** Sets the board, with every remaining card shuffled into the draw pile. */
+export function withBoard(s: GameState, liberal: number, fascist: number): GameState {
+  const cards: Policy[] = [
+    ...Array<Policy>(6 - liberal).fill("liberal"),
+    ...Array<Policy>(11 - fascist).fill("fascist"),
+  ];
+  return {
+    ...s,
+    liberalEnacted: liberal,
+    fascistEnacted: fascist,
+    vetoUnlocked: fascist >= 5,
+    drawPile: shuffle(cards, seededRng(5)),
+    discardPile: [],
+  };
+}
+
+export function hitlerOf(s: GameState): string {
+  return s.seats.find((id) => s.roles[id] === "hitler")!;
+}
+
+/** Swaps roles so that `id` is Hitler. */
+export function makeHitler(s: GameState, id: string): GameState {
+  const old = hitlerOf(s);
+  return { ...s, roles: { ...s.roles, [old]: s.roles[id], [id]: "hitler" } };
+}
+
+/** Swaps roles so that `id` is a Liberal. */
+export function makeLiberal(s: GameState, id: string): GameState {
+  if (s.roles[id] === "liberal") return s;
+  const lib = s.seats.find((p) => s.roles[p] === "liberal")!;
+  return { ...s, roles: { ...s.roles, [lib]: s.roles[id], [id]: "liberal" } };
+}
+
+/** First eligible Chancellor who is not Hitler. */
+export function safeChancellor(s: GameState): string {
+  return eligibleChancellors(s).find((id) => s.roles[id] !== "hitler")!;
+}
+
+/** Stack the deck and have the current President pass `policy` with a safe Chancellor. */
+export function round(s: GameState, policy: Policy): GameState {
+  const other: Policy = policy === "liberal" ? "fascist" : "liberal";
+  const top: Policy[] = s.drawPile.filter((c) => c === other).length >= 2 ? [policy, other, other] : [policy, policy, policy];
+  return passPolicy(stackDeck(s, top), safeChancellor(s), policy);
+}
+
+export function failRound(s: GameState): GameState {
+  return voteFail(act(s, s.presidentId!, { type: "nominate", playerId: eligibleChancellors(s)[0] }));
 }

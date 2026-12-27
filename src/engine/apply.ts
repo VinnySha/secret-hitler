@@ -218,6 +218,7 @@ export function applyAction(state: GameState, playerId: string, action: Action, 
   switch (action.type) {
     case "ready": {
       requirePhase(s, "role_reveal");
+      if (s.ready[playerId]) throw new RuleError("You are already ready.");
       s.ready[playerId] = true;
       if (s.seats.every((id) => s.ready[id])) {
         s.presidentId = s.seats[rng.int(s.seats.length)];
