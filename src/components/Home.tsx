@@ -98,7 +98,7 @@ export function Home() {
 
       <a
         className="repo-link"
-        href="https://github.com/VinnySha/secret-hitler"
+        href="https://github.com/VinnySha/cryptic-cuzzy"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Source code on GitHub"
