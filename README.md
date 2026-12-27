@@ -17,8 +17,6 @@ Hi, I'm Vinny, and I'm one of the six cuzzys! After a winter break trip filled w
 - **Room** (`/g/CODE`): the lobby while players join, then the game table until someone wins.
 - **Dev seats** (`/dev/seats`): every seat side by side for testing. Only available when running locally.
 
+## Credit
 
-
- Credit
-
-The rules follow Secret Hitler by Goat, Wolf, & Cabbage, licensed CC BY-NC-SA 4.0. This is a private, non-commercial adaptation.
+The rules follow [Secret Hitler](https://www.secrethitler.com) by Goat, Wolf, & Cabbage, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This is a non-commercial fan adaptation, shared under the same licence. See [LICENSE.md](LICENSE.md).
