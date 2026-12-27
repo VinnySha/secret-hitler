@@ -1,10 +1,5 @@
-import { theme } from "@/theme";
+import { Home } from "@/components/Home";
 
-export default function Home() {
-  return (
-    <main>
-      <h1>{theme.title}</h1>
-      <p>{theme.tagline}</p>
-    </main>
-  );
+export default function HomePage() {
+  return <Home />;
 }
