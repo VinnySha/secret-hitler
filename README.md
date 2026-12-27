@@ -2,7 +2,7 @@
 
 ## About
 
-
+Hi, I'm Vinny, and I'm one of the six cuzzys! After a winter break trip filled with lots of secret hitler and the card game fish, the cuzzies wanted to keep playing secret hitler even when apart, so I used claude on top of supabase's db and vercel's free deployment to get an online version working for us! hopefully you can use it too! enjoy!
 
 ## Tech stack
 
@@ -17,6 +17,8 @@
 - **Room** (`/g/CODE`): the lobby while players join, then the game table until someone wins.
 - **Dev seats** (`/dev/seats`): every seat side by side for testing. Only available when running locally.
 
-## Credit
+
+
+ Credit
 
 The rules follow Secret Hitler by Goat, Wolf, & Cabbage, licensed CC BY-NC-SA 4.0. This is a private, non-commercial adaptation.
