@@ -47,8 +47,6 @@ export const theme = {
   } satisfies Record<Power, string>,
   vetoHelp:
     "Veto also unlocks for the rest of the game: the Chancellor may ask to throw away both cards. If the President agrees, nothing is enacted and the failed-vote counter goes up by one.",
-  fascistWinHelp: "The sixth Fascist policy wins the game for the Fascists.",
-  liberalWinHelp: "The fifth Liberal policy wins the game for the Liberals.",
   crypticRule: "If the Cryptic is elected Chancellor, the Fascists win",
 
   winReason: {
