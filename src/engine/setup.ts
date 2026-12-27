@@ -25,7 +25,9 @@ export const ROLE_TABLE: Record<number, RoleCounts> = {
   10: { liberal: 6, fascist: 3 },
 };
 
-const SMALL: (Power | null)[] = [null, null, "peek", "execute", "execute", null];
+// House rule: 5 and 6 player games use the 7-8 player board (investigate, then a special election)
+// instead of the standard policy peek on the third slot.
+const SMALL: (Power | null)[] = [null, "investigate", "special_election", "execute", "execute", null];
 const MEDIUM: (Power | null)[] = [null, "investigate", "special_election", "execute", "execute", null];
 const LARGE: (Power | null)[] = ["investigate", "investigate", "special_election", "execute", "execute", null];
 

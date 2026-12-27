@@ -17,7 +17,9 @@ describe("scripted games", () => {
     expect(s.log).toContainEqual({ type: "policy_enacted", policy: "liberal", forced: true });
     s = round(s, "fascist");
     s = round(s, "fascist");
-    expect(s.phase).toBe("nomination"); // no power on the 2nd Fascist policy at 5
+    expect(s.phase).toBe("power_investigate"); // house rule: the 2nd Fascist policy investigates at 5
+    s = act(s, s.presidentId!, { type: "investigate", playerId: liberalTarget(s) });
+    s = act(s, s.presidentId!, { type: "done" });
     expect(s.drawPile).toHaveLength(4);
     s = round(s, "liberal");
     expect(s.log).toContainEqual({ type: "reshuffled" });
@@ -27,13 +29,16 @@ describe("scripted games", () => {
     expect(s.result).toEqual({ winner: "liberal", reason: "liberal_policies" });
   });
 
-  it("6 players: Fascists win on policies, through peek, two executions and vetoes", () => {
+  it("6 players: Fascists win on policies, through investigation, special election, two executions and vetoes", () => {
     let s = started(6, 12);
     s = round(s, "fascist");
     s = round(s, "fascist");
-    s = round(s, "fascist");
-    expect(s.phase).toBe("power_peek");
+    expect(s.phase).toBe("power_investigate");
+    s = act(s, s.presidentId!, { type: "investigate", playerId: liberalTarget(s) });
     s = act(s, s.presidentId!, { type: "done" });
+    s = round(s, "fascist");
+    expect(s.phase).toBe("power_special_election");
+    s = act(s, s.presidentId!, { type: "chooseNextPresident", playerId: liberalTarget(s) });
     s = round(s, "fascist");
     expect(s.phase).toBe("power_execute");
     s = act(s, s.presidentId!, { type: "execute", playerId: liberalTarget(s) });

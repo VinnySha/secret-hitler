@@ -64,7 +64,7 @@ describe("viewFor never leaks", () => {
     const phases = new Set(states.map((s) => s.phase));
     const expected: Phase[] = [
       "role_reveal", "pick_first_president", "nomination", "voting", "president_discard",
-      "chancellor_enact", "veto_requested", "power_peek", "power_investigate",
+      "chancellor_enact", "veto_requested", "power_investigate",
       "power_special_election", "power_execute",
     ];
     for (const p of expected) expect(phases, p).toContain(p);
@@ -164,15 +164,8 @@ describe("what each player sees", () => {
     expect(viewFor(s, s.presidentId!).hand).toBeNull();
   });
 
-  it("peek and investigation results go only to the President who used the power", () => {
-    let s = round(withBoard(started(6), 0, 2), "fascist");
-    const peeker = s.presidentId!;
-    for (const id of s.seats) {
-      expect(viewFor(s, id).privateNotes).toEqual(
-        id === peeker ? [{ kind: "peek", cards: s.drawPile.slice(0, 3) }] : [],
-      );
-    }
-    s = round(withBoard(started(9), 0, 0), "fascist");
+  it("investigation results go only to the President who used the power", () => {
+    let s = round(withBoard(started(6), 0, 1), "fascist");
     const pres = s.presidentId!;
     const target = s.seats.find((id) => id !== pres)!;
     s = act(makeHitler(s, target), pres, { type: "investigate", playerId: target });
@@ -201,7 +194,7 @@ describe("what each player sees", () => {
     const view = viewFor(s, s.seats[0]);
     expect(view.drawCount).toBe(17);
     expect(view.discardCount).toBe(0);
-    expect(view.powers).toEqual([null, null, "peek", "execute", "execute", null]);
+    expect(view.powers).toEqual([null, "investigate", "special_election", "execute", "execute", null]);
   });
 
   it("everyone sees all roles at game over", () => {

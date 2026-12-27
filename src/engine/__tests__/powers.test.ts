@@ -12,16 +12,22 @@ function enactNthFascist(players: number, nth: number): GameState {
 }
 
 describe("power slots", () => {
-  it("grants nothing on the 1st and 2nd Fascist policy at 6 players", () => {
+  it("grants nothing on the 1st Fascist policy at 5 or 6 players", () => {
+    expect(enactNthFascist(5, 1).phase).toBe("nomination");
     expect(enactNthFascist(6, 1).phase).toBe("nomination");
-    expect(enactNthFascist(6, 2).phase).toBe("nomination");
+  });
+  it("house rule: 5 and 6 players investigate on the 2nd and call a special election on the 3rd", () => {
+    for (const players of [5, 6]) {
+      expect(enactNthFascist(players, 2).phase).toBe("power_investigate");
+      expect(enactNthFascist(players, 3).phase).toBe("power_special_election");
+      expect(enactNthFascist(players, 4).phase).toBe("power_execute");
+    }
   });
   it("grants nothing on the 1st at 7, and a Liberal policy never grants a power", () => {
     expect(enactNthFascist(7, 1).phase).toBe("nomination");
     expect(round(withBoard(started(9), 0, 3), "liberal").phase).toBe("nomination");
   });
   it("uses the right power per player count", () => {
-    expect(enactNthFascist(5, 3).phase).toBe("power_peek");
     expect(enactNthFascist(7, 2).phase).toBe("power_investigate");
     expect(enactNthFascist(8, 3).phase).toBe("power_special_election");
     expect(enactNthFascist(9, 1).phase).toBe("power_investigate");
@@ -31,21 +37,18 @@ describe("power slots", () => {
   });
 });
 
-describe("peek", () => {
-  it("shows the President the top 3 cards in order and leaves them in place", () => {
-    let s = enactNthFascist(6, 3);
+describe("investigate", () => {
+  it("works in a six-player game and returns the presidency to the normal rotation", () => {
+    let s = enactNthFascist(6, 2);
     const pres = s.presidentId!;
-    const pile = [...s.drawPile];
-    expect(s.privateNotes[pres]).toEqual([{ kind: "peek", cards: pile.slice(0, 3) }]);
-    expect(() => act(s, seatAfter(s, pres), { type: "done" })).toThrow();
+    const target = seatAfter(s, pres, 2);
+    s = act(makeHitler(s, target), pres, { type: "investigate", playerId: target });
+    expect(s.privateNotes[pres]).toEqual([{ kind: "investigation", targetId: target, party: "fascist" }]);
     s = act(s, pres, { type: "done" });
-    expect(s.drawPile).toEqual(pile);
     expect(s.phase).toBe("nomination");
     expect(s.presidentId).toBe(seatAfter(s, pres));
   });
-});
 
-describe("investigate", () => {
   it("tells the President the target's party, with Hitler shown as Fascist", () => {
     let s = enactNthFascist(9, 1);
     const pres = s.presidentId!;
@@ -86,6 +89,16 @@ describe("investigate", () => {
 });
 
 describe("special election", () => {
+  it("works in a six-player game: one round for the chosen player, then back to the rotation", () => {
+    let s = enactNthFascist(6, 3);
+    const caller = s.presidentId!;
+    const chosen = seatAfter(s, caller, 3);
+    s = act(s, caller, { type: "chooseNextPresident", playerId: chosen });
+    expect(s.presidentId).toBe(chosen);
+    s = round(s, "liberal");
+    expect(s.presidentId).toBe(seatAfter(s, caller));
+  });
+
   it("makes the chosen player President for one round, then resumes after the caller", () => {
     let s = enactNthFascist(7, 3);
     const caller = s.presidentId!;

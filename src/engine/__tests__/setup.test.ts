@@ -47,9 +47,10 @@ describe("deck", () => {
 
 describe("power board", () => {
   it("matches the table for each player count", () => {
-    expect(powerBoard(5)).toEqual([null, null, "peek", "execute", "execute", null]);
+    // House rule: 5 and 6 players use the same board as 7 and 8.
+    expect(powerBoard(5)).toEqual([null, "investigate", "special_election", "execute", "execute", null]);
     expect(powerBoard(6)).toEqual(powerBoard(5));
-    expect(powerBoard(7)).toEqual([null, "investigate", "special_election", "execute", "execute", null]);
+    expect(powerBoard(7)).toEqual(powerBoard(5));
     expect(powerBoard(8)).toEqual(powerBoard(7));
     expect(powerBoard(9)).toEqual(["investigate", "investigate", "special_election", "execute", "execute", null]);
     expect(powerBoard(10)).toEqual(powerBoard(9));
