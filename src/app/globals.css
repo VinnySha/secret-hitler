@@ -521,9 +521,9 @@ select:focus-visible {
 .policy {
   font: inherit;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   color: #fff;
-  width: 5.2rem;
+  width: 5.6rem;
   aspect-ratio: 5 / 7;
   border-radius: 10px;
   border: 2px solid transparent;
