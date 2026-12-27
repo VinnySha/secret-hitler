@@ -162,7 +162,7 @@ export function Table({ code, game, send }: { code: string; game: PlayerView; se
 
       <section className="panel log">
         <div className="log-head">
-          <h2 id="log-title">What has happened</h2>
+          <h2 id="log-title">Event log</h2>
           <button
             className="btn small ghost"
             aria-expanded={showLog}
