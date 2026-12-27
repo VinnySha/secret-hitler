@@ -60,12 +60,13 @@ for (;;) {
   }
   const movers = games.map((g, i) => ({ i, actions: g.actions })).filter((m) => m.actions.length);
   // everyone who can move does so at once, to exercise simultaneous saves
+  const chosen = movers.map((m) => m.actions[Math.floor(Math.random() * m.actions.length)]);
   const results = await Promise.all(
-    movers.map((m) =>
-      players[m.i]("POST", `/api/games/${code}/action`, m.actions[Math.floor(Math.random() * m.actions.length)]),
-    ),
+    movers.map((m, k) => players[m.i]("POST", `/api/games/${code}/action`, chosen[k])),
   );
-  for (const r of results) if (r.status !== 200) throw new Error(`FAILED: move rejected: ${JSON.stringify(r.data)}`);
+  // Every browser sends "continue" after the spin and the server accepts only the first.
+  const failed = results.filter((r, k) => r.status !== 200 && chosen[k].type !== "continue");
+  if (failed.length) throw new Error(`FAILED: move rejected: ${JSON.stringify(failed[0].data)}`);
   moves += results.length;
 }
 const again = await players[0]("POST", `/api/games/${code}/action`, { type: "playAgain" });
