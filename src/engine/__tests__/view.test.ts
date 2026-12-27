@@ -133,13 +133,8 @@ describe("what each player sees", () => {
     }
   });
 
-  it("Hitler sees the Fascist at 5 or 6 and nobody at 7 or more", () => {
-    for (const n of [5, 6]) {
-      const s = started(n);
-      const fascist = s.seats.find((id) => s.roles[id] === "fascist")!;
-      expect(viewFor(s, hitlerOf(s)).knownRoles).toEqual({ [fascist]: "fascist" });
-    }
-    for (const n of [7, 8, 9, 10]) {
+  it("Hitler sees nobody, at every player count", () => {
+    for (const n of [5, 6, 7, 8, 9, 10]) {
       const s = started(n);
       expect(viewFor(s, hitlerOf(s)).knownRoles).toEqual({});
     }

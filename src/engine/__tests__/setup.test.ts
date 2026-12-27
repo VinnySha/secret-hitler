@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cryptoRng, seededRng, shuffle } from "../rng";
-import { createGame, dealRoles, newDeck, powerBoard, ROLE_TABLE } from "../setup";
+import { createGame, dealRoles, newDeck, powerBoard } from "../setup";
 import { cardTotals, makePlayers, newGame } from "./helpers";
 
 describe("roles", () => {
@@ -19,12 +19,6 @@ describe("roles", () => {
       }
     });
   }
-
-  it("Hitler knows the Fascists only at 5 or 6", () => {
-    expect([5, 6, 7, 8, 9, 10].map((n) => ROLE_TABLE[n].hitlerKnowsFascists)).toEqual([
-      true, true, false, false, false, false,
-    ]);
-  });
 
   it("rejects player counts outside 5 to 10", () => {
     expect(() => newGame(4)).toThrow();

@@ -14,16 +14,15 @@ export const VETO_AT = 5;
 interface RoleCounts {
   liberal: number;
   fascist: number; // not counting Hitler
-  hitlerKnowsFascists: boolean;
 }
 
 export const ROLE_TABLE: Record<number, RoleCounts> = {
-  5: { liberal: 3, fascist: 1, hitlerKnowsFascists: true },
-  6: { liberal: 4, fascist: 1, hitlerKnowsFascists: true },
-  7: { liberal: 4, fascist: 2, hitlerKnowsFascists: false },
-  8: { liberal: 5, fascist: 2, hitlerKnowsFascists: false },
-  9: { liberal: 5, fascist: 3, hitlerKnowsFascists: false },
-  10: { liberal: 6, fascist: 3, hitlerKnowsFascists: false },
+  5: { liberal: 3, fascist: 1 },
+  6: { liberal: 4, fascist: 1 },
+  7: { liberal: 4, fascist: 2 },
+  8: { liberal: 5, fascist: 2 },
+  9: { liberal: 5, fascist: 3 },
+  10: { liberal: 6, fascist: 3 },
 };
 
 const SMALL: (Power | null)[] = [null, null, "peek", "execute", "execute", null];

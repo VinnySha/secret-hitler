@@ -1,5 +1,5 @@
 import { eligibleChancellors, legalActions } from "./apply";
-import { powerBoard, ROLE_TABLE } from "./setup";
+import { powerBoard } from "./setup";
 import type { GameState, PlayerView, Policy, Role } from "./types";
 import { RuleError } from "./types";
 
@@ -7,13 +7,12 @@ function knownRolesFor(s: GameState, playerId: string): Record<string, Role> {
   if (s.phase === "game_over") return { ...s.roles };
   const mine = s.roles[playerId];
   const known: Record<string, Role> = {};
-  if (mine === "liberal") return known;
-  const hitlerSeesTeam = ROLE_TABLE[s.seats.length].hitlerKnowsFascists;
+  // House rule: Hitler never learns who the Fascists are, at any player count (PLAN.md says 5 or 6 would).
+  if (mine !== "fascist") return known;
   for (const id of s.seats) {
     if (id === playerId) continue;
     const role = s.roles[id];
-    if (mine === "fascist" && role !== "liberal") known[id] = role;
-    if (mine === "hitler" && hitlerSeesTeam && role === "fascist") known[id] = role;
+    if (role !== "liberal") known[id] = role;
   }
   return known;
 }
