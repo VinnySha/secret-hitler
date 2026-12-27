@@ -20,3 +20,5 @@ Hi, I'm Vinny, and I'm one of the six cuzzys! After a winter break trip filled w
 ## Credit
 
 The rules follow [Secret Hitler](https://www.secrethitler.com) by Goat, Wolf, & Cabbage, licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This is a non-commercial fan adaptation, shared under the same licence. See [LICENSE.md](LICENSE.md).
+
+made with love by and for the cuzzies <3
