@@ -172,7 +172,7 @@ export function Table({ code, game, send }: { code: string; game: PlayerView; se
       <Tracks game={game} />
       <Seats game={game} />
 
-      <section ref={actionRef} className="panel action" aria-live="polite">
+      <section ref={actionRef} className={`panel action ${yourMove ? "your-move" : ""}`} aria-live="polite">
         {dead && <p className="muted">You were executed. You can watch, but not vote or speak for the table.</p>}
         <ActionPanel game={game} send={send} />
       </section>
