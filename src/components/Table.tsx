@@ -6,6 +6,7 @@ import type { PlayerView, PublicEvent } from "@/engine/types";
 import { theme } from "@/theme";
 import { ActionPanel } from "./ActionPanel";
 import { RoleFacts } from "./RoleCard";
+import { RulesButton } from "./Rules";
 import { PolicyCard, Tracks } from "./Tracks";
 
 function describe(event: PublicEvent, name: (id: string) => string): string {
@@ -143,6 +144,7 @@ export function Table({ code, game, send }: { code: string; game: PlayerView; se
     <main className="page table">
       <header className="table-head">
         <span className="title-tiny">{theme.title}</span>
+        <RulesButton game={game} />
         <span className="muted">
           Room <span className="code">{code}</span>
         </span>

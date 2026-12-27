@@ -345,7 +345,62 @@ select:focus-visible {
 .table-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 0.5rem;
+}
+.table-head .title-tiny {
+  margin-right: auto;
+}
+
+/* rules dialog */
+.rules {
+  width: min(34rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 3rem);
+  padding: 0;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.rules::backdrop {
+  background: rgba(8, 9, 14, 0.75);
+}
+.rules-body {
+  padding: 0 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.93rem;
+}
+.rules-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.rules h3 {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.rules ul,
+.rules ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-left: 1.2rem;
+}
+.rules ul {
+  list-style: disc;
+}
+.rules ol {
+  list-style: decimal;
 }
 .tracks {
   display: flex;
