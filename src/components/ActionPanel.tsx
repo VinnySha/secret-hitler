@@ -4,7 +4,12 @@ import { useState } from "react";
 import type { Send } from "@/client/useRoom";
 import type { Action, PlayerView } from "@/engine/types";
 import { theme } from "@/theme";
+import { Envelope } from "./Emblem";
 import { PolicyCard } from "./Tracks";
+
+// How long the cards take to leave the hand before the move is sent.
+const PACK_MS = 1500;
+const PLAY_MS = 750;
 
 export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
   // Like the choice below, an error is tied to its phase so it clears when the game moves on.
@@ -15,6 +20,21 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
   const [choice, setChoice] = useState<{ phase: string; value: string | number } | null>(null);
   const picked = choice?.phase === game.phase ? choice.value : null;
   const pick = (value: string | number) => setChoice({ phase: game.phase, value });
+
+  // The card that was just chosen, while the hand animates away. Keyed by phase like the choice.
+  const [sendOff, setSendOff] = useState<{ phase: string; index: number } | null>(null);
+  const leaving = sendOff?.phase === game.phase ? sendOff.index : null;
+
+  /** Plays the hand-off animation, then sends the move. If the move fails the cards come back. */
+  async function sendCards(index: number, action: Action, ms: number) {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setBusy(true);
+      setSendOff({ phase: game.phase, index });
+      await new Promise((resolve) => setTimeout(resolve, ms));
+    }
+    await act(action);
+    setSendOff(null);
+  }
 
   async function act(action: Action) {
     setBusy(true);
@@ -56,22 +76,49 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
     </>
   );
 
-  const hand = (verb: string, toAction: (index: number) => Action) => (
-    <>
-      <div className="hand">
-        {game.hand!.map((card, i) => (
-          <PolicyCard key={i} policy={card} selected={picked === i} onClick={() => pick(i)} />
-        ))}
-      </div>
-      <button
-        className="btn primary"
-        disabled={busy || typeof picked !== "number"}
-        onClick={() => act(toAction(picked as number))}
-      >
-        {verb}
-      </button>
-    </>
-  );
+  // "pack": the President discards one card and the rest leave in an envelope.
+  // "enact": the Chancellor's cards arrive in an envelope and the chosen one is played.
+  const hand = (verb: string, toAction: (index: number) => Action, mode: "pack" | "enact") => {
+    const cards = game.hand!;
+    const slotClass = (i: number) => {
+      if (leaving === null) return "";
+      if (mode === "pack") return i === leaving ? "tossed" : "packed";
+      return i === leaving ? "played" : "tossed";
+    };
+    return (
+      <>
+        <div className={`hand ${mode === "enact" ? "delivered" : ""}`}>
+          {cards.map((card, i) => (
+            <span
+              key={i}
+              className={`card-slot ${slotClass(i)}`}
+              // how far this card sits from the middle of the hand, where the envelope is
+              style={{ "--dx": `${((cards.length - 1) / 2 - i) * 6.2}rem` } as React.CSSProperties}
+            >
+              <PolicyCard policy={card} selected={picked === i} onClick={() => leaving === null && pick(i)} />
+            </span>
+          ))}
+          {mode === "pack" && leaving !== null && (
+            <span className="envelope-wrap sending">
+              <Envelope />
+            </span>
+          )}
+          {mode === "enact" && leaving === null && (
+            <span className="envelope-wrap arriving">
+              <Envelope />
+            </span>
+          )}
+        </div>
+        <button
+          className="btn primary"
+          disabled={busy || typeof picked !== "number"}
+          onClick={() => sendCards(picked as number, toAction(picked as number), mode === "pack" ? PACK_MS : PLAY_MS)}
+        >
+          {verb}
+        </button>
+      </>
+    );
+  };
 
   let body: React.ReactNode;
   switch (game.phase) {
@@ -115,7 +162,7 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
       body = game.hand ? (
         <>
           <h2>Choose one card to discard. The other two go to {chancellor}.</h2>
-          {hand("Discard the selected card", (index) => ({ type: "discard", index }))}
+          {hand("Discard the selected card", (index) => ({ type: "discard", index }), "pack")}
         </>
       ) : (
         <p>{president} is choosing which card to discard.</p>
@@ -126,7 +173,7 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
       body = game.hand ? (
         <>
           <h2>Choose one policy to enact. The other is discarded.</h2>
-          {hand("Enact the selected policy", (index) => ({ type: "enact", index }))}
+          {hand("Enact the selected policy", (index) => ({ type: "enact", index }), "enact")}
           {game.canRequestVeto && (
             <button className="btn ghost" disabled={busy} onClick={() => act({ type: "requestVeto" })}>
               Ask {president} for a veto

@@ -41,3 +41,15 @@ export function Monogram({ size = 64 }: { size?: number }) {
     </svg>
   );
 }
+
+/** The envelope that carries policy cards from the President to the Chancellor. The flap is animated in CSS. */
+export function Envelope() {
+  return (
+    <svg className="envelope" viewBox="0 0 120 84" width="120" height="84" aria-hidden="true">
+      <rect x="2" y="12" width="116" height="70" rx="7" fill="#e8dcc0" stroke="#b79a55" strokeWidth="2" />
+      <path d="M3 80 46 46M117 80 74 46" fill="none" stroke="#b79a55" strokeWidth="2" />
+      <path className="envelope-flap" d="M3 13h114L60 56Z" fill="#f3e9d0" stroke="#b79a55" strokeWidth="2" strokeLinejoin="round" />
+      <circle className="envelope-seal" cx="60" cy="50" r="8" fill="#b8402e" stroke="#7d2a1e" strokeWidth="1.5" />
+    </svg>
+  );
+}
