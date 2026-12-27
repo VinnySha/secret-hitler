@@ -138,6 +138,7 @@ export function Table({ code, game, send }: { code: string; game: PlayerView; se
   const name = (id: string) => game.names[id];
   const dead = !game.alive[game.you];
   const recent = game.log.slice(-12).reverse();
+  const [showLog, setShowLog] = useState(true);
   return (
     <main className="page table">
       <header className="table-head">
@@ -158,16 +159,27 @@ export function Table({ code, game, send }: { code: string; game: PlayerView; se
       {!dead && <RoleButton game={game} />}
 
       <section className="panel log">
-        <h2>What has happened</h2>
-        {recent.length === 0 ? (
-          <p className="muted">Nothing yet.</p>
-        ) : (
-          <ol>
-            {recent.map((event, i) => (
-              <li key={game.log.length - i}>{describe(event, name)}</li>
-            ))}
-          </ol>
-        )}
+        <div className="log-head">
+          <h2 id="log-title">What has happened</h2>
+          <button
+            className="btn small ghost"
+            aria-expanded={showLog}
+            aria-controls="log-list"
+            onClick={() => setShowLog((v) => !v)}
+          >
+            {showLog ? "Hide" : "Show"}
+          </button>
+        </div>
+        {showLog &&
+          (recent.length === 0 ? (
+            <p id="log-list" className="muted">Nothing yet.</p>
+          ) : (
+            <ol id="log-list" aria-labelledby="log-title">
+              {recent.map((event, i) => (
+                <li key={game.log.length - i}>{describe(event, name)}</li>
+              ))}
+            </ol>
+          ))}
       </section>
     </main>
   );
