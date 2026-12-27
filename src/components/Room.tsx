@@ -12,7 +12,20 @@ import { Spinner } from "./Spinner";
 import { Table } from "./Table";
 
 export function Room({ code, devToken }: { code: string; devToken?: string }) {
-  const { view, status, send, join } = useRoom(code, devToken);
+  const room = useRoom(code, devToken);
+  return (
+    <>
+      {!room.online && room.view && (
+        <p className="connection" role="status">
+          Connection lost. Reconnecting…
+        </p>
+      )}
+      <Screen code={code} {...room} />
+    </>
+  );
+}
+
+function Screen({ code, view, status, send, join }: { code: string } & ReturnType<typeof useRoom>) {
 
   if (status === "missing") {
     return (
@@ -25,7 +38,7 @@ export function Room({ code, devToken }: { code: string; devToken?: string }) {
   if (status === "error") {
     return (
       <Notice title="Could not load the room">
-        <p className="muted">Check your connection. This page will keep trying.</p>
+        <p className="muted">Check your connection. This page keeps trying and will load as soon as it can.</p>
       </Notice>
     );
   }

@@ -744,3 +744,18 @@ button.policy {
 .repo-link:focus-visible {
   opacity: 1;
 }
+
+/* shown over any room screen while the server cannot be reached */
+.connection {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  padding-top: calc(0.5rem + env(safe-area-inset-top));
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1b1608;
+  background: var(--gold);
+}
