@@ -102,6 +102,19 @@ export function createSupabaseStore(url: string, serviceRoleKey: string): Store 
       if (error) throw new Error(error.message);
     },
 
+    async countRooms() {
+      const { count, error } = await db.from("games").select("id", { count: "exact", head: true });
+      if (error) throw new Error(error.message);
+      return count ?? 0;
+    },
+
+    async deleteRoomsIdleSince(cutoff) {
+      // Players go with their room through the foreign key's "on delete cascade".
+      const { data, error } = await db.from("games").delete().lt("updated_at", cutoff.toISOString()).select("id");
+      if (error) throw new Error(error.message);
+      return data?.length ?? 0;
+    },
+
     async saveGame(code, expectedVersion, update) {
       const { data, error } = await db
         .from("games")

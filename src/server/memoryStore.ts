@@ -15,6 +15,13 @@ export function createMemoryStore(rooms = new Map<string, Room>()): Store {
     async addPlayer(code, player) {
       rooms.get(code)?.players.push({ ...player });
     },
+    async countRooms() {
+      return rooms.size;
+    },
+    // In-memory rooms carry no timestamps and vanish when the process restarts, so there is nothing to clean.
+    async deleteRoomsIdleSince() {
+      return 0;
+    },
     async removePlayer(code, playerId) {
       const room = rooms.get(code);
       if (room) room.players = room.players.filter((p) => p.id !== playerId);

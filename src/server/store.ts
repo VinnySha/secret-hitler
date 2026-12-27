@@ -31,4 +31,8 @@ export interface Store {
     expectedVersion: number,
     update: { status: RoomStatus; state: GameState | null },
   ): Promise<boolean>;
+  /** How many rooms exist. Also the daily read that keeps a hosted database from going idle. */
+  countRooms(): Promise<number>;
+  /** Deletes rooms (and their players) not changed since `cutoff`. Returns how many were deleted. */
+  deleteRoomsIdleSince(cutoff: Date): Promise<number>;
 }
