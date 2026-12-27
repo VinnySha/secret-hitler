@@ -834,7 +834,16 @@ select:focus-visible {
   }
 }
 .vote .btn {
-  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+/* the picked vote stands out and the other one dims until you confirm */
+.vote .btn.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--gold);
+  transform: translateY(-3px);
+}
+.vote.has-pick .btn:not(.selected) {
+  opacity: 0.45;
 }
 /* The role overlay is a direct child of the page, so without this it inherits the page's staggered
    entrance delay: it showed at once, vanished when the delayed fade began, then faded back in. */

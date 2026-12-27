@@ -145,14 +145,33 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
             {president} as {theme.president}, {chancellor} as {theme.chancellor}?
           </h2>
           {alive && game.yourVote === null ? (
-            <div className="vote">
-              <button className="btn yes" disabled={busy} onClick={() => act({ type: "vote", yes: true })}>
-                Yes
+            <>
+              <div className={`vote ${picked === "yes" || picked === "no" ? "has-pick" : ""}`}>
+                <button
+                  className={`btn yes ${picked === "yes" ? "selected" : ""}`}
+                  disabled={busy}
+                  aria-pressed={picked === "yes"}
+                  onClick={() => pick("yes")}
+                >
+                  Yes
+                </button>
+                <button
+                  className={`btn no ${picked === "no" ? "selected" : ""}`}
+                  disabled={busy}
+                  aria-pressed={picked === "no"}
+                  onClick={() => pick("no")}
+                >
+                  No
+                </button>
+              </div>
+              <button
+                className="btn primary"
+                disabled={busy || (picked !== "yes" && picked !== "no")}
+                onClick={() => act({ type: "vote", yes: picked === "yes" })}
+              >
+                {picked === "yes" ? "Confirm vote: Yes" : picked === "no" ? "Confirm vote: No" : "Choose Yes or No"}
               </button>
-              <button className="btn no" disabled={busy} onClick={() => act({ type: "vote", yes: false })}>
-                No
-              </button>
-            </div>
+            </>
           ) : (
             alive && <p>You voted {game.yourVote ? "Yes" : "No"}.</p>
           )}
