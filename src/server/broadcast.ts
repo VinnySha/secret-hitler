@@ -13,7 +13,7 @@ export async function broadcastVersion(code: string, version: number): Promise<v
   try {
     await fetch(`${url}/realtime/v1/api/broadcast/${topic}/events/version`, {
       method: "POST",
-      headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      headers: { apikey: key, "Content-Type": "application/json" }, // as in the Supabase broadcast docs
       body: JSON.stringify({ version }),
       signal: AbortSignal.timeout(3000),
     });
