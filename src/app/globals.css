@@ -457,13 +457,13 @@ select:focus-visible {
   border-color: var(--consp);
 }
 /* spans the 3rd to 6th Fascist slots */
-.cryptic-bar {
+.hitler-bar {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 0.35rem;
   margin-top: 0.35rem;
 }
-.cryptic-bar span {
+.hitler-bar span {
   grid-column: 3 / -1;
   padding: 0.2rem 0.4rem;
   font-size: 0.66rem;
@@ -476,12 +476,12 @@ select:focus-visible {
   border-bottom: 0;
   border-radius: 8px 8px 0 0;
 }
-.cryptic-bar span.active {
+.hitler-bar span.active {
   color: #1b1608;
   background: var(--gold);
   border-color: var(--gold);
 }
-.cryptic-bar + ol {
+.hitler-bar + ol {
   margin-top: 0;
 }
 .slot-icon {

@@ -45,8 +45,8 @@ export function Tracks({ game }: { game: PlayerView }) {
       </div>
       <div className="track fascist">
         <span className="track-label">{theme.team.fascist}</span>
-        <div className="cryptic-bar">
-          <span className={game.fascistEnacted >= 3 ? "active" : ""}>{theme.crypticRule}</span>
+        <div className="hitler-bar">
+          <span className={game.fascistEnacted >= 3 ? "active" : ""}>{theme.hitlerRule}</span>
         </div>
         <ol>
           {game.powers.map((power, i) => (
