@@ -1,11 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { eligibleChancellors } from "../apply";
 import type { GameState, Policy } from "../types";
-import { act, passPolicy, seatAfter, stackDeck, started, voteAll, voteFail, withBoard } from "./helpers";
+import { act, newGame, passPolicy, seatAfter, stackDeck, started, voteAll, voteFail, withBoard } from "./helpers";
 
 describe("start of game", () => {
-  it("picks a first President once everyone is ready, and the host continues", () => {
-    let s = started(6);
+  it("picks a first President once everyone is ready, and any player can move on", () => {
+    let s = newGame(6);
+    for (const id of s.seats) s = act(s, id, { type: "ready" });
+    expect(s.phase).toBe("pick_first_president");
+    const picked = s.presidentId;
+    const notHost = s.seats.find((id) => id !== s.hostId)!;
+    s = act(s, notHost, { type: "continue" });
+    expect(s.presidentId).toBe(picked);
+    expect(() => act(s, s.hostId, { type: "continue" })).toThrow(); // a second browser's request is refused
+    s = started(6);
     expect(s.phase).toBe("nomination");
     expect(s.seats).toContain(s.presidentId);
     s = started(6, 5);

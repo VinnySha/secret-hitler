@@ -44,7 +44,7 @@ export function legalActions(s: GameState, playerId: string): Action[] {
     case "role_reveal":
       return s.ready[playerId] ? [] : [{ type: "ready" }];
     case "pick_first_president":
-      return playerId === s.hostId ? [{ type: "continue" }] : [];
+      return [{ type: "continue" }]; // every browser sends this once the spin has been shown
     case "nomination":
       return isPresident
         ? eligibleChancellors(s).map((id) => ({ type: "nominate", playerId: id }))
@@ -228,7 +228,6 @@ export function applyAction(state: GameState, playerId: string, action: Action, 
     }
     case "continue": {
       requirePhase(s, "pick_first_president");
-      if (playerId !== s.hostId) throw new RuleError("Only the host can continue.");
       s.log.push({ type: "first_president", presidentId: s.presidentId! });
       beginNomination(s, s.presidentId!);
       return s;

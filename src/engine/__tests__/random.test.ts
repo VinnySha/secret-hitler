@@ -5,7 +5,7 @@ import { createGame } from "../setup";
 import type { Action, GameState } from "../types";
 import { cardTotals, makePlayers } from "./helpers";
 
-const MANY_ACTORS = ["role_reveal", "voting"];
+const MANY_ACTORS = ["role_reveal", "pick_first_president", "voting"];
 
 const EVERY_ACTION: Action[] = [
   { type: "ready" }, { type: "continue" }, { type: "vote", yes: true }, { type: "discard", index: 0 },

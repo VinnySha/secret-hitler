@@ -5,13 +5,14 @@ import type { Send } from "@/client/useRoom";
 import type { PlayerView } from "@/engine/types";
 import { theme } from "@/theme";
 
+const SHOW_RESULT_MS = 3000;
+
 /** The server already picked the first President; this only animates landing on them. */
 export function Spinner({ game, send }: { game: PlayerView; send: Send }) {
   const n = game.seats.length;
   const target = game.seats.indexOf(game.presidentId!);
   const totalSteps = n * 3 + target;
   const [step, setStep] = useState(0);
-  const [error, setError] = useState<string | null>(null);
   const landed = step >= totalSteps;
 
   useEffect(() => {
@@ -22,8 +23,14 @@ export function Spinner({ game, send }: { game: PlayerView; send: Send }) {
     return () => clearTimeout(timer);
   }, [step, landed, totalSteps]);
 
+  // Show the result for a moment, then move on. Every browser asks; the server accepts the first.
+  useEffect(() => {
+    if (!landed) return;
+    const timer = setTimeout(() => void send({ type: "continue" }), SHOW_RESULT_MS);
+    return () => clearTimeout(timer);
+  }, [landed, send]);
+
   const current = step % n;
-  const isHost = game.you === game.hostId;
 
   return (
     <main className="page">
@@ -39,22 +46,12 @@ export function Spinner({ game, send }: { game: PlayerView; send: Send }) {
       </ul>
       <section className="panel stack center" aria-live="polite">
         {landed ? (
-          <>
-            <p>
-              <strong>{game.names[game.presidentId!]}</strong> is the first {theme.president}.
-            </p>
-            {isHost ? (
-              <button className="btn primary" onClick={async () => setError(await send({ type: "continue" }))}>
-                Continue
-              </button>
-            ) : (
-              <p className="muted">Waiting for the host to continue.</p>
-            )}
-          </>
+          <p>
+            <strong>{game.names[game.presidentId!]}</strong> is the first {theme.president}.
+          </p>
         ) : (
           <p className="muted">Spinning…</p>
         )}
-        {error && <p className="error" role="alert">{error}</p>}
       </section>
     </main>
   );
