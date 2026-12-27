@@ -190,7 +190,7 @@ function resolveVote(s: GameState, rng: Rng) {
 }
 
 function requirePhase(s: GameState, ...phases: GameState["phase"][]) {
-  if (!phases.includes(s.phase)) throw new RuleError("That move is not allowed right now.");
+  if (!phases.includes(s.phase)) throw new RuleError("That move is no longer available. The game has moved on.");
 }
 function requirePresident(s: GameState, playerId: string) {
   if (playerId !== s.presidentId) throw new RuleError("Only the President can do that.");
@@ -199,13 +199,13 @@ function requireChancellor(s: GameState, playerId: string) {
   if (playerId !== s.chancellorId) throw new RuleError("Only the Chancellor can do that.");
 }
 function requireTarget(s: GameState, targetId: string) {
-  if (!s.seats.includes(targetId)) throw new RuleError("Unknown player.");
-  if (!s.alive[targetId]) throw new RuleError("That player is dead.");
+  if (!s.seats.includes(targetId)) throw new RuleError("That player is not in this game.");
+  if (!s.alive[targetId]) throw new RuleError("That player has been executed.");
   if (targetId === s.presidentId) throw new RuleError("You cannot choose yourself.");
 }
 function takeCard(hand: Policy[], index: number): Policy {
   if (!Number.isInteger(index) || index < 0 || index >= hand.length) {
-    throw new RuleError("No such card.");
+    throw new RuleError("That card is no longer in your hand.");
   }
   return hand.splice(index, 1)[0];
 }
@@ -218,7 +218,7 @@ export function applyAction(state: GameState, playerId: string, action: Action, 
   switch (action.type) {
     case "ready": {
       requirePhase(s, "role_reveal");
-      if (s.ready[playerId]) throw new RuleError("You are already ready.");
+      if (s.ready[playerId]) throw new RuleError("You have already tapped Ready.");
       s.ready[playerId] = true;
       if (s.seats.every((id) => s.ready[id])) {
         s.presidentId = s.seats[rng.int(s.seats.length)];
@@ -246,7 +246,7 @@ export function applyAction(state: GameState, playerId: string, action: Action, 
     }
     case "vote": {
       requirePhase(s, "voting");
-      if (!s.alive[playerId]) throw new RuleError("Dead players cannot vote.");
+      if (!s.alive[playerId]) throw new RuleError("Executed players cannot vote.");
       if (playerId in s.votes) throw new RuleError("You have already voted.");
       if (typeof action.yes !== "boolean") throw new RuleError("Vote yes or no.");
       s.votes[playerId] = action.yes;

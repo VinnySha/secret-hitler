@@ -37,11 +37,11 @@ export function Home() {
         body: JSON.stringify({ name }),
       });
       const data = await res.json();
-      if (!res.ok) return setError(data.error ?? "Something went wrong.");
+      if (!res.ok) return setError(data.error ?? "The server had a problem. Wait a moment and try again.");
       saveName(name.trim());
       router.push(`/g/${data.code}`);
     } catch {
-      setError("Could not reach the server. Check your connection.");
+      setError("Could not reach the server. Check your connection and try again.");
     } finally {
       setBusy(false);
     }

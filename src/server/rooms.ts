@@ -107,7 +107,7 @@ async function updateRoom(
     }
     await new Promise((resolve) => setTimeout(resolve, 5 + Math.random() * 25 * (attempt + 1)));
   }
-  throw new ApiError(409, "The table is busy. Try again.");
+  throw new ApiError(409, "Too many moves arrived at once. Try again.");
 }
 
 export async function createRoom(deps: Deps, rawName: unknown) {
@@ -127,10 +127,10 @@ export async function joinRoom(deps: Deps, rawCode: string, rawName: unknown, to
   if (existing) return { code: room.code, token: token!, playerId: existing.id };
 
   const name = cleanName(rawName);
-  if (room.status !== "lobby") throw new ApiError(409, "That game has already started.");
-  if (room.players.length >= MAX_PLAYERS) throw new ApiError(409, "That room is full.");
+  if (room.status !== "lobby") throw new ApiError(409, "That game has already started, so nobody new can join.");
+  if (room.players.length >= MAX_PLAYERS) throw new ApiError(409, "That room is full. A game takes up to 10 players.");
   if (room.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
-    throw new ApiError(409, "Someone in the room already has that name.");
+    throw new ApiError(409, "Someone in the room already has that name. Pick a different one.");
   }
 
   const created = makePlayer(deps, name, false);
@@ -138,8 +138,8 @@ export async function joinRoom(deps: Deps, rawCode: string, rawName: unknown, to
   try {
     // Bump the version so the lobby refreshes. If the game started in the meantime, back out.
     await updateRoom(deps, room.code, (fresh) => {
-      if (fresh.status !== "lobby") throw new ApiError(409, "That game has already started.");
-      if (fresh.players.length > MAX_PLAYERS) throw new ApiError(409, "That room is full.");
+      if (fresh.status !== "lobby") throw new ApiError(409, "That game has already started, so nobody new can join.");
+      if (fresh.players.length > MAX_PLAYERS) throw new ApiError(409, "That room is full. A game takes up to 10 players.");
       return null;
     });
   } catch (err) {
@@ -175,7 +175,7 @@ export async function performAction(
     if (!me.isHost) throw new ApiError(403, "Only the host can remove a player.");
     if (room.status !== "lobby") throw new ApiError(409, "Players can only be removed in the lobby.");
     if (move.playerId === me.id) throw new ApiError(400, "The host cannot be removed.");
-    if (!room.players.some((p) => p.id === move.playerId)) throw new ApiError(404, "No such player.");
+    if (!room.players.some((p) => p.id === move.playerId)) throw new ApiError(404, "That player has already left the room.");
     await deps.store.removePlayer(room.code, move.playerId);
     const saved = await updateRoom(deps, room.code, (fresh) => fresh.state);
     return { version: saved.version };

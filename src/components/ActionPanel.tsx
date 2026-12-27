@@ -7,7 +7,9 @@ import { theme } from "@/theme";
 import { PolicyCard } from "./Tracks";
 
 export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
-  const [error, setError] = useState<string | null>(null);
+  // Like the choice below, an error is tied to its phase so it clears when the game moves on.
+  const [problem, setProblem] = useState<{ phase: string; text: string } | null>(null);
+  const error = problem?.phase === game.phase ? problem.text : null;
   const [busy, setBusy] = useState(false);
   // A two-step choice (pick, then confirm). Keyed by phase so it resets when the phase changes.
   const [choice, setChoice] = useState<{ phase: string; value: string | number } | null>(null);
@@ -16,7 +18,9 @@ export function ActionPanel({ game, send }: { game: PlayerView; send: Send }) {
 
   async function act(action: Action) {
     setBusy(true);
-    setError(await send(action));
+    const phase = game.phase;
+    const text = await send(action);
+    setProblem(text ? { phase, text } : null);
     setChoice(null);
     setBusy(false);
   }

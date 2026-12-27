@@ -49,6 +49,6 @@ export async function handle(fn: () => Promise<unknown>): Promise<NextResponse> 
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
     console.error(err);
-    return NextResponse.json({ error: "Something went wrong." }, { status: 500 });
+    return NextResponse.json({ error: "The server had a problem. Wait a moment and try again." }, { status: 500 });
   }
 }
