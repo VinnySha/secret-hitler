@@ -725,7 +725,7 @@ button.policy {
   }
 }
 
-/* Small round link to the source code, bottom-right of the lobby. */
+/* Small round link to the source code, bottom-right of the home page. */
 .repo-link {
   position: fixed;
   right: 16px;
