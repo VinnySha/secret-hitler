@@ -17,7 +17,7 @@ export function RoleFacts({ game }: { game: PlayerView }) {
         <ul>
           {mates.map(([id, role]) => (
             <li key={id}>
-              {game.names[id]} is {role === "hitler" ? theme.role.hitler : `a ${theme.role[role]}`}
+              {game.names[id]} is {theme.roleInSentence[role]}
             </li>
           ))}
         </ul>

@@ -8,7 +8,7 @@ interface DevRoom {
   seats: { name: string; token: string }[];
 }
 
-const KEY = "shadow-cabinet-dev-room";
+const KEY = "cryptic-cuzzy-dev-room";
 
 export function DevSeats() {
   const stored = useStored("session", KEY);

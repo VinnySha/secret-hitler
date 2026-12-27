@@ -1,4 +1,4 @@
--- Shadow Cabinet: two tables, both locked to the server's secret key.
+-- Cryptic Cuzzy: two tables, both locked to the server's secret key.
 
 create table if not exists public.games (
   id uuid primary key default gen_random_uuid(),

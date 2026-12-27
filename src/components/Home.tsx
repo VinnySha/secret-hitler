@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useStored } from "@/client/useStored";
 import { theme } from "@/theme";
 
-const NAME_KEY = "shadow-cabinet-name";
+const NAME_KEY = "cryptic-cuzzy-name";
 
 /** The name this browser used last time, and a setter for the field. */
 export function useName(): [string, (name: string) => void] {

@@ -1,4 +1,4 @@
-# Shadow Cabinet
+# Cryptic Cuzzy
 
 A private, real-time hidden-role web game for 5 to 10 players. The full spec, rules and build order are in [PLAN.md](PLAN.md).
 
